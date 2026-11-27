@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vietnam in Numbers — National Statistics</title>
+<meta name="description" content="Viet Nam in figures: GDP, trade, investment, people and all 34 provinces after the 2025 merger. Every figure carries its year and its source.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#/">
+      <span class="mark" aria-hidden="true">★</span>
+      <span>
+        <span class="name">Vietnam in Numbers</span><br>
+        <span class="sub">SỐ LIỆU THỐNG KÊ QUỐC GIA · NATIONAL STATISTICS</span>
+      </span>
+    </a>
+    <nav class="main" aria-label="Sections">
+      <a href="#/" data-nav="overview">Overview</a>
+      <a href="#/economy" data-nav="economy">Economy</a>
+      <a href="#/people" data-nav="people">People</a>
+      <a href="#/provinces" data-nav="provinces">Provinces</a>
+      <a href="#/reports" data-nav="reports">Reports</a>
+    </nav>
+    <span class="badge-latest">LATEST · 2025</span>
+  </div>
+</header>
+
+<main id="view" class="wrap"></main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Sources</h4>
+        <ul id="source-list"></ul>
+      </div>
+      <div>
+        <h4>About this site</h4>
+        <p>Vietnam in Numbers is an independent reference built from published
+        statistics. Figures are rounded for reading; the underlying values are
+        the published ones. Provincial GRDP figures are the author’s rounded
+        estimates and are labelled as estimates wherever they appear.</p>
+        <p>Provincial populations are administrative counts published with the
+        1 July 2025 merger. They count residents differently from the
+        census-based national total — the difference is explained on the
+        Provinces page, not hidden.</p>
+      </div>
+    </div>
+    <p class="fine">Built for the make.fun best national statistics site bounty.
+    No data leaves your browser: the whole site is static files, and it works
+    with no network connection.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="views.js"></script>
+<script src="main.js"></script>
+<script>
+  // Fill the footer source list from the same data the pages use,
+  // so the footer can never drift out of step with the figures.
+  (function () {
+    var ul = document.getElementById('source-list');
+    window.VN.SOURCES.forEach(function (s) {
+      var li = document.createElement('li');
+      li.textContent = s;
+      ul.appendChild(li);
+    });
+  })();
+</script>
+</body>
+</html>
