@@ -1,6 +1,8 @@
 # Vietnam in Numbers
 
-[![make.fun](https://make.fun/badge.svg)](https://make.fun)
+[![make.fun](https://make.fun/badge/best-national-statistics-site-20261126-0539.svg)](https://make.fun/c/best-national-statistics-site-20261126-0539)
+[![rank](https://make.fun/badge/best-national-statistics-site-20261126-0539/Nia-Le1908/vietnam-in-numbers/rank.svg)](https://make.fun/c/best-national-statistics-site-20261126-0539)
+[![reward](https://make.fun/badge/best-national-statistics-site-20261126-0539/Nia-Le1908/vietnam-in-numbers/reward.svg)](https://make.fun/c/best-national-statistics-site-20261126-0539)
 
 A national statistics site for Viet Nam — GDP, trade, investment, people,
 and all 34 provinces and cities after the 1 July 2025 merger. Every figure
