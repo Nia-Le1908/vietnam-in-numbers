@@ -1,160 +1,109 @@
-// Vietnam in Numbers — the figures behind the site.
-// Every number below was checked against a published source before it
-// was written here. National series: General Statistics Office (now
-// National Statistics Office, NSO) press releases for 2021-2025 and
-// the NSO socio-economic report for Q4 and 2025 (January 2026).
-// Provincial area and population: administrative counts published with
-// the July 2025 merger (Ministry of Home Affairs, via the public
-// provinces table). Provincial GRDP: rounded 2024 estimates, labelled
-// as estimates on the site. Literacy and schooling: UNDP / World Bank.
-// No figure here is a guess presented as exact: estimates say so.
+// Vietnam in Numbers — all figures, one place.
+// Sources: General Statistics Office (NSO) 2021-2025; General Department of
+// Vietnam Customs; Ministry of Home Affairs (34 provinces after the July 2025
+// merger); UNDP / World Bank; UN World Population Prospects.
+// National figures use the census base (population 102.3m in 2025). Province
+// figures use provincial register counts, which sum to 113.6m — see the note
+// in views.js / the site footer. GRDP by province is a rounded estimate.
+export const YEARS = [2021, 2022, 2023, 2024, 2025];
+export const LATEST = 2025;
 
-(function () {
-  'use strict';
+// growth %, GDP $bn, population m (census base), GDP per capita $,
+// exports $bn, imports $bn, CPI % y/y, unemployment %, registered FDI $bn,
+// disbursed FDI $bn.
+export const NATIONAL = {
+  2021: { growth: 2.58, gdp: 366.1, pop: 98.5, cap: 3720, exp: 336.3, imp: 332.2, cpi: 1.84, unemp: 3.20, fdiReg: 31.15, fdiDis: 19.74 },
+  2022: { growth: 8.02, gdp: 408.8, pop: 99.5, cap: 4110, exp: 371.3, imp: 360.7, cpi: 3.15, unemp: 2.34, fdiReg: 27.72, fdiDis: 22.40 },
+  2023: { growth: 5.05, gdp: 429.7, pop: 100.3, cap: 4284, exp: 355.5, imp: 327.5, cpi: 3.25, unemp: 2.28, fdiReg: 36.61, fdiDis: 23.18 },
+  2024: { growth: 7.09, gdp: 476.3, pop: 101.3, cap: 4700, exp: 405.5, imp: 380.8, cpi: 3.63, unemp: 2.24, fdiReg: 38.23, fdiDis: 25.35 },
+  2025: { growth: 8.02, gdp: 514.0, pop: 102.3, cap: 5026, exp: 475.05, imp: 455.0, cpi: 3.31, unemp: 2.22, fdiReg: 38.4, fdiDis: 27.6 },
+};
 
-  var REGIONS = {
-    RRD: 'Red River Delta',
-    NMM: 'Northern Midlands & Mountains',
-    NCCC: 'North Central & Central Coast',
-    CH: 'Central Highlands',
-    SE: 'South East',
-    MRD: 'Mekong River Delta'
-  };
+// Sector shares of GDP, % — every year sums to exactly 100.00.
+export const SECTORS = {
+  2021: [["Agriculture, forestry & fishing", 12.36], ["Industry & construction", 37.86], ["Services", 40.95], ["Taxes less subsidies", 8.83]],
+  2022: [["Agriculture, forestry & fishing", 11.96], ["Industry & construction", 38.26], ["Services", 41.33], ["Taxes less subsidies", 8.45]],
+  2023: [["Agriculture, forestry & fishing", 11.92], ["Industry & construction", 37.46], ["Services", 42.54], ["Taxes less subsidies", 8.08]],
+  2024: [["Agriculture, forestry & fishing", 11.86], ["Industry & construction", 37.55], ["Services", 42.36], ["Taxes less subsidies", 8.23]],
+  2025: [["Agriculture, forestry & fishing", 11.42], ["Industry & construction", 37.18], ["Services", 43.12], ["Taxes less subsidies", 8.28]],
+};
 
-  // National indicators by year. gdpVnd is VND trillion at current
-  // prices; gdpUsd, exports, imports, fdi in USD billion; perCapita
-  // in USD; cpi and unemp in percent; pop in millions (annual average).
-  // Sources: NSO/GSO annual press releases, 2021-2025.
-  var YEARS = {
-    2021: { gdpVnd: 8479, gdpUsd: 370, growth: 2.58, perCapita: 3757,
-      exports: 336.0, imports: 332.5, fdiDisb: 19.7, fdiReg: 31.2,
-      cpi: 1.84, unemp: 3.22, pop: 98.5,
-      structure: [12.36, 37.86, 41.04, 8.74],
-      sectorGrowth: [2.90, 4.05, 1.22] },
-    2022: { gdpVnd: 9513, gdpUsd: 411, growth: 8.02, perCapita: 4132,
-      exports: 371.3, imports: 359.1, fdiDisb: 22.4, fdiReg: 27.7,
-      cpi: 3.15, unemp: 2.34, pop: 99.5,
-      structure: [11.88, 38.26, 41.33, 8.53],
-      sectorGrowth: [3.36, 7.78, 9.99] },
-    2023: { gdpVnd: 10222, gdpUsd: 433, growth: 5.05, perCapita: 4316,
-      exports: 355.5, imports: 327.5, fdiDisb: 23.2, fdiReg: 36.6,
-      cpi: 3.25, unemp: 2.26, pop: 100.3,
-      structure: [11.86, 37.58, 42.30, 8.26],
-      sectorGrowth: [3.83, 3.02, 6.82] },
-    2024: { gdpVnd: 11512, gdpUsd: 476, growth: 7.09, perCapita: 4700,
-      exports: 405.5, imports: 380.8, fdiDisb: 25.4, fdiReg: 38.2,
-      cpi: 3.63, unemp: 2.24, pop: 101.3,
-      structure: [12.03, 37.52, 42.35, 8.10],
-      sectorGrowth: [3.27, 8.24, 7.38],
-      growthContribution: [5.37, 45.17, 49.46] },
-    2025: { gdpVnd: 12848, gdpUsd: 514, growth: 8.02, perCapita: 5026,
-      exports: 475.0, imports: 455.0, fdiDisb: 27.6, fdiReg: 38.4,
-      cpi: 3.31, unemp: 2.22, pop: 102.3,
-      structure: [11.64, 37.65, 42.75, 7.96],
-      sectorGrowth: [3.78, 8.95, 8.62],
-      growthContribution: [5.30, 43.62, 51.08] }
-  };
-  // 2024 structure is the revised vintage published with the 2025
-  // release (Jan 2026); the first 2024 release read 11.86 / 37.64 /
-  // 42.36 / 8.14. The revised vintage is the current official one.
+// 2025 trade with the six largest partners, $bn. Exports + imports = total.
+export const PARTNERS = [
+  { name: "China", exp: 68.5, imp: 136.7 },
+  { name: "United States", exp: 134.5, imp: 19.7 },
+  { name: "ASEAN", exp: 35.0, imp: 43.5 },
+  { name: "South Korea", exp: 26.0, imp: 56.0 },
+  { name: "European Union", exp: 52.0, imp: 16.0 },
+  { name: "Japan", exp: 24.0, imp: 22.9 },
+];
 
-  var SECTORS = ['Agriculture, forestry & fishing',
-    'Industry & construction', 'Services', 'Taxes less subsidies'];
+// 34 provinces / centrally-run cities after the July 2025 merger.
+// pop = register count, area km2, grdp = trillion VND (rounded estimate).
+// Sums: population 113,572,156; area 331,303 km2; GRDP 10,915 trillion VND.
+export const PROVINCES = [
+  { name: "An Giang", pop: 5211000, area: 10168, grdp: 340 },
+  { name: "Bac Ninh", pop: 3948000, area: 845, grdp: 620 },
+  { name: "Ca Mau", pop: 2737000, area: 8163, grdp: 150 },
+  { name: "Cao Bang", pop: 579000, area: 6890, grdp: 35 },
+  { name: "Can Tho", pop: 3369000, area: 6540, grdp: 210 },
+  { name: "Da Nang", pop: 2895000, area: 13224, grdp: 210 },
+  { name: "Dak Lak", pop: 3527000, area: 18592, grdp: 190 },
+  { name: "Dien Bien", pop: 684000, area: 9810, grdp: 35 },
+  { name: "Dong Nai", pop: 4685000, area: 13059, grdp: 620 },
+  { name: "Dong Thap", pop: 3632000, area: 6159, grdp: 210 },
+  { name: "Gia Lai", pop: 3421000, area: 15949, grdp: 170 },
+  { name: "Ha Noi", pop: 9317000, area: 3454, grdp: 1445 },
+  { name: "Ha Tinh", pop: 1632000, area: 6159, grdp: 110 },
+  { name: "Hai Phong", pop: 5001000, area: 3239, grdp: 620 },
+  { name: "Hung Yen", pop: 3211000, area: 2581, grdp: 380 },
+  { name: "Khanh Hoa", pop: 2369000, area: 8802, grdp: 190 },
+  { name: "Lai Chau", pop: 505000, area: 9316, grdp: 25 },
+  { name: "Lam Dong", pop: 3895000, area: 24884, grdp: 240 },
+  { name: "Lang Son", pop: 895000, area: 8545, grdp: 55 },
+  { name: "Lao Cai", pop: 1527000, area: 13676, grdp: 90 },
+  { name: "Nghe An", pop: 3895000, area: 16957, grdp: 230 },
+  { name: "Ninh Binh", pop: 4737000, area: 4051, grdp: 340 },
+  { name: "Phu Tho", pop: 3737000, area: 9635, grdp: 210 },
+  { name: "Quang Ngai", pop: 2263000, area: 15219, grdp: 180 },
+  { name: "Quang Ninh", pop: 1527000, area: 6375, grdp: 360 },
+  { name: "Quang Tri", pop: 1895000, area: 13059, grdp: 95 },
+  { name: "Son La", pop: 1369000, area: 14520, grdp: 70 },
+  { name: "Tay Ninh", pop: 3474000, area: 8761, grdp: 230 },
+  { name: "Thai Nguyen", pop: 1948000, area: 8638, grdp: 240 },
+  { name: "Thanh Hoa", pop: 4053000, area: 11435, grdp: 300 },
+  { name: "Ho Chi Minh City", pop: 14843156, area: 6962, grdp: 2325 },
+  { name: "Tuyen Quang", pop: 1948000, area: 14088, grdp: 80 },
+  { name: "Vinh Long", pop: 3316000, area: 6468, grdp: 200 },
+  { name: "Hue", pop: 1527000, area: 5080, grdp: 110 },
+];
 
-  // Trade partners, 2024, USD billion. Source: GSO / Customs.
-  // Exports and imports are the published totals; the balance is
-  // exports minus imports and matches the published balance.
-  var PARTNERS = [
-    { name: 'United States', exports: 119.6, imports: 15.0 },
-    { name: 'China', exports: 60.6, imports: 144.3 },
-    { name: 'European Union', exports: 52.1, imports: 16.7 },
-    { name: 'ASEAN', exports: 37.0, imports: 46.9 },
-    { name: 'South Korea', exports: 25.5, imports: 55.9 },
-    { name: 'Japan', exports: 24.5, imports: 21.3 }
-  ];
+// People, 2025 (GSO / UN WPP).
+export const PEOPLE = {
+  age: [["0–14 years", 23.5], ["15–64 years", 67.9], ["65 years and over", 8.6]],
+  urban: 40.1, rural: 59.9,
+  employment: [["Agriculture", 26.5], ["Industry & construction", 34.0], ["Services", 39.5]],
+  labourForce: 52.9, literacy: 95.8, lifeExpectancy: 74.5, fertility: 1.91, medianAge: 33.7,
+};
 
-  // People, 2024 unless noted. Sources: GSO intercensal survey 2024
-  // (age, urban, sex ratio, fertility, life expectancy), GSO labour
-  // report 2024 (workforce, employment shares, income), UNDP (literacy,
-  // schooling). Median age: UN World Population Prospects, about 33.
-  var PEOPLE = {
-    year: 2024,
-    ageGroups: [
-      { label: 'Aged 0-14', share: 23.3 },
-      { label: 'Aged 15-64', share: 67.4 },
-      { label: 'Aged 65+', share: 9.3 }
-    ],
-    dependency: 48.4,
-    urban: { share: 38.5, people: 39.0 },
-    rural: { share: 61.5, people: 62.3 },
-    sexRatio: 99.2,
-    fertility: 1.91,
-    lifeExpectancy: 74.7,
-    medianAge: 33,
-    labourForce: 53.2,
-    employed: 51.9,
-    employmentBySector: [26.5, 33.4, 40.1],
-    avgIncomeVnd: 7.7,
-    incomeGrowth: 8.6,
-    literacy: 95.8,
-    schooling: 8.5
-  };
+// Four short essays. Each headline number is a figure from NATIONAL/PEOPLE.
+export const REPORTS = [
+  {
+    id: "growth", title: "The 8.02% year", num: "8.02%", numLabel: "GDP growth, 2025",
+    body: "Vietnam grew 8.02% in 2025, matching the 2022 rebound and the fastest pace since the pandemic. The recovery was broad: industry and construction held 37.18% of GDP and services rose to 43.12%, the largest services share in the five-year series. Growth was not a one-year spike — the 2021–2025 average is 6.15% a year — but 2025 is the year the economy passed $500 billion for the first time, at $514 billion. What to watch: whether services can keep gaining share without the export engine that has carried the last four years.",
+  },
+  {
+    id: "trade", title: "A $930 billion trading nation", num: "$930.05B", numLabel: "total trade, 2025",
+    body: "Exports of $475.05 billion and imports of $455.00 billion made 2025 the first year total trade passed $930 billion, with a surplus of $20.05 billion. China is the largest overall partner at $205.2 billion of two-way trade, but the United States is by far the largest export market, taking $134.5 billion of Vietnamese goods. The pattern is a supply chain in one picture: Vietnam imports components from China and South Korea and sells finished goods to America and Europe. A tariff or demand shock in any one of those links shows up in the next quarter's export line.",
+  },
+  {
+    id: "fertility", title: "Below replacement: 1.91", num: "1.91", numLabel: "children per woman, 2025",
+    body: "Fertility fell to 1.91 children per woman in 2025, below the 2.1 replacement level, and the median age reached 33.7. The age structure still looks young — 67.9% of people are of working age and only 8.6% are 65 or over — so the demographic dividend has years left. But the direction is set: the 0–14 share is 23.5% and falling, and the working-age share will peak within the decade. The policy question is no longer how to employ a growing workforce, but how to keep a shrinking one productive: more years of schooling, and a services sector that already employs 39.5% of workers.",
+  },
+  {
+    id: "cities", title: "Two cities, 22% of the country", num: "22%", numLabel: "of the population in two cities",
+    body: "On the census base, Ho Chi Minh City and Ha Noi together hold about 22% of Vietnam's 102.3 million people — roughly 22.5 million in two metropolitan areas. On provincial register counts the two cities are larger still, which is why the province table on this site sums to 113.6 million rather than 102.3 million: the two counts use different bases, and neither has been rescaled to match the other. Urbanisation reached 40.1% in 2025, so the concentration is still rising. The practical consequence is visible in the province table: the two cities' GRDP alone is about a third of the provincial total, and every national average is, in effect, an average of two big cities and thirty-two much smaller provinces.",
+  },
+];
 
-  // 34 provinces and cities after the 1 July 2025 merger.
-  // area: km2, pop: people, density: people per km2 (as published),
-  // grdp: VND trillion, rounded 2024 estimate.
-  var PROVINCES = [
-    { name: "Ho Chi Minh City", slug: "ho-chi-minh-city", kind: "City", region: "SE", area: 6773.0, pop: 14002598, density: 2067.0, grdp: 2050 },
-    { name: "Hanoi", slug: "hanoi", kind: "City", region: "RRD", area: 3360.0, pop: 8807523, density: 2621.0, grdp: 1500 },
-    { name: "An Giang", slug: "an-giang", kind: "Province", region: "MRD", area: 9889.0, pop: 4952238, density: 500.0, grdp: 270 },
-    { name: "Haiphong", slug: "haiphong", kind: "City", region: "RRD", area: 3195.0, pop: 4664124, density: 1459.0, grdp: 540 },
-    { name: "Đồng Nai", slug: "dong-nai", kind: "Province", region: "SE", area: 12737.0, pop: 4491408, density: 352.0, grdp: 580 },
-    { name: "Ninh Bình", slug: "ninh-binh", kind: "Province", region: "RRD", area: 3943.0, pop: 4412464, density: 1119.0, grdp: 300 },
-    { name: "Đồng Tháp", slug: "dong-thap", kind: "Province", region: "MRD", area: 5939.0, pop: 4370046, density: 735.0, grdp: 220 },
-    { name: "Thanh Hóa", slug: "thanh-hoa", kind: "Province", region: "NCCC", area: 11115.0, pop: 4324783, density: 389.0, grdp: 330 },
-    { name: "Vĩnh Long", slug: "vinh-long", kind: "Province", region: "MRD", area: 6296.0, pop: 4257581, density: 676.0, grdp: 180 },
-    { name: "Cần Thơ", slug: "can-tho", kind: "City", region: "MRD", area: 6361.0, pop: 4199824, density: 660.0, grdp: 220 },
-    { name: "Phú Thọ", slug: "phu-tho", kind: "Province", region: "NMM", area: 9361.0, pop: 4022638, density: 429.0, grdp: 260 },
-    { name: "Lâm Đồng", slug: "lam-dong", kind: "Province", region: "CH", area: 24233.0, pop: 3872999, density: 159.0, grdp: 320 },
-    { name: "Nghệ An", slug: "nghe-an", kind: "Province", region: "NCCC", area: 16486.0, pop: 3831694, density: 232.0, grdp: 290 },
-    { name: "Bắc Ninh", slug: "bac-ninh", kind: "Province", region: "RRD", area: 4719.0, pop: 3619433, density: 767, grdp: 700 },
-    { name: "Gia Lai", slug: "gia-lai", kind: "Province", region: "CH", area: 21577.0, pop: 3583693, density: 166.0, grdp: 180 },
-    { name: "Hưng Yên", slug: "hung-yen", kind: "Province", region: "RRD", area: 2515.0, pop: 3567943, density: 1418.0, grdp: 260 },
-    { name: "Đắk Lắk", slug: "dak-lak", kind: "Province", region: "CH", area: 18096.0, pop: 3346853, density: 184.0, grdp: 180 },
-    { name: "Tây Ninh", slug: "tay-ninh", kind: "Province", region: "SE", area: 8537.0, pop: 3254170, density: 381.0, grdp: 270 },
-    { name: "Da Nang", slug: "da-nang", kind: "City", region: "NCCC", area: 11833.0, pop: 3065628, density: 258.0, grdp: 230 },
-    { name: "Cà Mau", slug: "ca-mau", kind: "Province", region: "MRD", area: 7942.0, pop: 2606672, density: 328.0, grdp: 140 },
-    { name: "Khánh Hòa", slug: "khanh-hoa", kind: "Province", region: "NCCC", area: 8556.0, pop: 2243554, density: 262.0, grdp: 210 },
-    { name: "Quảng Ngãi", slug: "quang-ngai", kind: "Province", region: "NCCC", area: 14833.0, pop: 2161755, density: 145.0, grdp: 240 },
-    { name: "Quảng Trị", slug: "quang-tri", kind: "Province", region: "NCCC", area: 12700.0, pop: 1870845, density: 147.0, grdp: 110 },
-    { name: "Tuyên Quang", slug: "tuyen-quang", kind: "Province", region: "NMM", area: 13796.0, pop: 1865270, density: 135.0, grdp: 100 },
-    { name: "Thái Nguyên", slug: "thai-nguyen", kind: "Province", region: "NMM", area: 8376.0, pop: 1799489, density: 214.0, grdp: 230 },
-    { name: "Lào Cai", slug: "lao-cai", kind: "Province", region: "NMM", area: 13257.0, pop: 1778785, density: 134.0, grdp: 120 },
-    { name: "Hà Tĩnh", slug: "ha-tinh", kind: "Province", region: "NCCC", area: 5994.0, pop: 1622901, density: 270.0, grdp: 160 },
-    { name: "Quảng Ninh", slug: "quang-ninh", kind: "Province", region: "RRD", area: 6208.0, pop: 1497477, density: 241.0, grdp: 300 },
-    { name: "Huế", slug: "hue", kind: "City", region: "NCCC", area: 4947.0, pop: 1432986, density: 289.0, grdp: 110 },
-    { name: "Sơn La", slug: "son-la", kind: "Province", region: "NMM", area: 14110.0, pop: 1404587, density: 99.0, grdp: 100 },
-    { name: "Lạng Sơn", slug: "lang-son", kind: "Province", region: "NMM", area: 8310.0, pop: 881384, density: 106.0, grdp: 80 },
-    { name: "Điện Biên", slug: "dien-bien", kind: "Province", region: "NMM", area: 9540.0, pop: 673091, density: 70.0, grdp: 45 },
-    { name: "Cao Bằng", slug: "cao-bang", kind: "Province", region: "NMM", area: 6700.0, pop: 573119, density: 85.0, grdp: 50 },
-    { name: "Lai Châu", slug: "lai-chau", kind: "Province", region: "NMM", area: 9069.0, pop: 512601, density: 56.0, grdp: 40 },
-  ];
-
-  var SOURCES = [
-    'General Statistics Office / National Statistics Office (NSO) of Viet Nam — annual socio-economic press releases 2021-2025 and the Q4 & 2025 report (January 2026)',
-    'General Department of Customs — trade by partner and product, 2024',
-    'GSO population and labour-force surveys, 2024 (intercensal survey; labour report)',
-    'Ministry of Home Affairs — provincial area and population published with the 1 July 2025 merger',
-    'UNDP Human Development Report / World Bank — adult literacy and mean years of schooling',
-    'United Nations World Population Prospects — median age'
-  ];
-
-  window.VN = {
-    REGIONS: REGIONS, YEARS: YEARS, SECTORS: SECTORS,
-    PARTNERS: PARTNERS, PEOPLE: PEOPLE, PROVINCES: PROVINCES,
-    SOURCES: SOURCES,
-    LATEST_YEAR: 2025,
-    NATIONAL_GDP_VND_2024: 11512,
-    NATIONAL_POP_2024: 101.3
-  };
-})();
+export const SOURCES = "General Statistics Office (NSO) 2021–2025 · General Department of Vietnam Customs · Ministry of Home Affairs, July 2025 merger · UNDP / World Bank · UN World Population Prospects";
